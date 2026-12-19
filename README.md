@@ -1,0 +1,214 @@
+# 6is69 Ports
+
+Personal PortMaster custom source and static catalog page for my own handheld ports
+(Socket, Neva, PEPPERED).
+
+- **Live site:** <https://6isss.github.io/ports/> — repo: <https://github.com/6isss/ports>
+- **Private work, all rights reserved.** There is deliberately **no open-source license** in this
+  repository; nothing here is licensed for reuse or redistribution.
+- The ports contain only launchers and tooling. No game data or ROMs are included or downloaded.
+- The site is a plain static page (`index.html` + `assets/style.css` + `assets/app.js`) that fetches
+  `ports.json` and renders one card per port. The PortMaster app consumes the same `ports.json`
+  through `010_6is69.source.json` (PortMaster V3 format).
+
+## Folder layout
+
+```text
+6is69-ports/
+├── index.html                  static catalog page (GitHub Pages root)
+├── assets/
+│   ├── style.css
+│   └── app.js                  fetches ports.json, renders cards, search, placeholder notice
+├── ports.json                  generated PortMaster V3 catalog  { "ports": {...}, "utils": {...} }
+├── 010_6is69.source.json       generated custom-source file for PortMaster/config/
+├── images.zip                  generated: <portid>.<type>.<ext> (screenshot / cover)
+├── screenshots/                source images, named <portid>.screenshot.png|jpg, <portid>.cover.png
+├── zips/                       release zips, unchanged names: socket.zip, neva.zip, peppered.zip
+├── ports/<portid>/port.json    read-only copy of each zip's metadata (reference only)
+├── tools/
+│   ├── build_catalog.py        generator + verifier (stdlib only)
+│   └── catalog_state.json      remembered date_added / date_updated per zip
+├── .nojekyll                   serve the folder as-is on GitHub Pages
+└── README.md
+```
+
+`screenshots/socket.screenshot.png`, `screenshots/socket.cover.png` and
+`screenshots/peppered.screenshot.png` are also what the web page displays; `images.zip` packs the
+same files for PortMaster.
+
+## Regenerating the catalog
+
+The generator reads the zips in `zips/` (each zip carries its own `<portid>/port.json`), computes
+MD5 and size from the actual zip files, picks up images from `screenshots/`, and rewrites
+`ports.json`, `images.zip`, `010_6is69.source.json` and `tools/catalog_state.json`. It then verifies
+everything it wrote and prints the list of Release assets to upload. Each run stamps the system's
+current date (`YYYY-MM-DD`) into `last_checked` in `010_6is69.source.json`.
+
+```sh
+# from the repo root
+python3 tools/build_catalog.py --owner 6isss --repo ports
+python3 tools/build_catalog.py --check --owner 6isss --repo ports   # verify only
+```
+
+- `--owner` defaults to the placeholder `YOUR_GITHUB_USER` (env: `PORTS_GITHUB_OWNER`).
+- `--repo` defaults to `ports` (env: `PORTS_GITHUB_REPO`).
+- `--tag` defaults to `ports-latest` (env: `PORTS_RELEASE_TAG`).
+
+Every download URL in `ports.json` and `010_6is69.source.json` is built as:
+
+```text
+https://github.com/<owner>/<repo>/releases/download/ports-latest/<asset>
+```
+
+`ports-latest` is a **Release tag**, not a branch: assets attached to that release keep stable URLs
+when you replace them later (`gh release upload ports-latest --clobber ...`).
+
+Preview the site locally:
+
+```sh
+python3 -m http.server 8000
+# open http://localhost:8000/
+```
+
+(`fetch('ports.json')` needs HTTP, not `file://`.)
+
+## Deploy (one-time, already done)
+
+Steps 1–6 below were executed for `6isss/ports` (Pages from `main` / root, Release `ports-latest`
+with the six assets). Kept as a reference for recreating the setup from scratch.
+
+1. **Create a public GitHub repository named `ports`** (empty, no template, no license file).
+
+2. **Point the catalog at it and rebuild** so the URLs contain the real owner:
+
+   ```sh
+   python3 tools/build_catalog.py --owner 6isss --repo ports
+   ```
+
+3. **Push the folder:**
+
+   ```sh
+   cd /Users/6is/Documents/6is69-ports
+   git init
+   git add .
+   git commit -m "Initial 6is69 Ports catalog"
+   git branch -M main
+   git remote add origin https://github.com/6isss/ports.git
+   git push -u origin main
+   ```
+
+   `zips/` is tracked so the repo stays self-contained (~92 MB). If you prefer a lean repo, add
+   `zips/` to `.gitignore` — the generator still needs the zips locally, and the Release hosts them.
+
+4. **Enable GitHub Pages:** repository **Settings → Pages → Build and deployment**:
+   - Source: **Deploy from a branch**
+   - Branch: **`main`**, folder **`/ (root)`** → **Save**
+
+   The site appears at `https://6isss.github.io/ports/`.
+
+5. **Create the Release tagged `ports-latest`** and upload the assets printed by the generator:
+   `ports.json`, `010_6is69.source.json`, `images.zip`, `socket.zip`, `neva.zip`, `peppered.zip`.
+
+   Web UI: **Releases → Draft a new release → Choose a tag → create `ports-latest` → Publish release**,
+   then attach the six files to the release.
+
+   Or with the GitHub CLI:
+
+   ```sh
+   gh release create ports-latest \
+     ports.json 010_6is69.source.json images.zip \
+     zips/socket.zip zips/neva.zip zips/peppered.zip \
+     --repo 6isss/ports \
+     --title "6is69 Ports catalog" \
+     --notes "PortMaster V3 catalog, custom source file, images and port zips."
+
+   # later updates (same URLs, new content):
+   gh release upload ports-latest --clobber \
+     ports.json 010_6is69.source.json images.zip \
+     zips/socket.zip zips/neva.zip zips/peppered.zip \
+     --repo 6isss/ports
+   ```
+
+6. **Check:** open `https://6isss.github.io/ports/` (cards, images, download buttons point at
+   `.../releases/download/ports-latest/<zip>`) and confirm the six asset URLs resolve.
+
+When you change anything under the repo root (`index.html`, `assets/`, `screenshots/`, generated
+files), commit and push to `main`; Pages redeploys automatically.
+
+## Installing on the handheld
+
+### Option A — PortMaster autoinstall (one port)
+
+1. Download the port zip from the site (or the Release). Do not unzip.
+2. Copy it into the `autoinstall` folder of your CFW's PortMaster installation:
+
+   | CFW | autoinstall folder |
+   | --- | --- |
+   | muOS | `/mmc/MUOS/PortMaster/autoinstall/` |
+   | AmberELEC / ROCKNIX / ArkOS | `/roms/ports/PortMaster/autoinstall/` |
+   | Knulli | `/userdata/system/.local/share/PortMaster/autoinstall/` |
+
+3. Start PortMaster. It installs the zip and clears it from `autoinstall`.
+4. Follow the port's "Before you play" notes (own game files / APK) and launch it from the Ports menu.
+
+### Option B — add the catalog as a custom source
+
+1. Download [`010_6is69.source.json`](010_6is69.source.json).
+2. Copy it into the PortMaster `config` folder, next to `020_portmaster.source.json`:
+
+   | CFW | config folder |
+   | --- | --- |
+   | muOS | `/mmc/MUOS/PortMaster/config/` |
+   | AmberELEC / ROCKNIX / ArkOS | `/roms/ports/PortMaster/config/` |
+   | Knulli | `/userdata/system/.local/share/PortMaster/config/` |
+
+3. Restart PortMaster. It fetches `ports.json` from the `ports-latest` release and lists the
+   **6is69-Ports** catalog next to the official ports.
+
+`010_6is69.source.json`:
+
+```json
+{
+    "prefix": "6is69",
+    "api": "PortMasterV3",
+    "name": "6is69-Ports",
+    "url": "https://github.com/6isss/ports/releases/download/ports-latest/ports.json",
+    "last_checked": "2026-12-19",
+    "version": 1,
+    "data": {}
+}
+```
+
+### Runtimes
+
+Socket declares `godot_4.7.1.squashfs` and `weston_pkg_0.2.squashfs`. Both are **official PortMaster
+runtimes**, so this repo does not host or list them in `utils`; PortMaster downloads them from its
+own catalog into `PortMaster/libs` (first launch may need Wi-Fi). Neva and PEPPERED use their own
+setup tooling (`runtime: []`).
+
+## Adding or updating a port
+
+1. Drop the new release zip into `zips/` (keep the asset name clean: letters, digits, `.`, `_`, `-`).
+   Every port zip must contain `<portid>/port.json` (PortMaster port metadata, `"version": 4`).
+2. Add images to `screenshots/` named `<portid>.screenshot.png` (or `.jpg`) and, optionally,
+   `<portid>.cover.png`. Missing screenshots are fine — the generator warns and the site shows a
+   placeholder.
+3. Run `python3 tools/build_catalog.py --owner <you>` and check the output/warnings.
+4. Commit + push the site files, then upload the regenerated assets (see step 5 above).
+
+`tools/catalog_state.json` keeps `date_added` fixed per port and bumps `date_updated` only when a
+zip's MD5 changes. Delete a port's entry there if you want to reset its dates.
+
+## Current gaps / notes
+
+- **Neva** has no screenshot — `attr.image.screenshot` is `null`, nothing for Neva is in
+  `images.zip`, and the card shows a placeholder.
+- **PEPPERED** ships no screenshot in its port folder; `screenshots/peppered.screenshot.png` is the
+  clean opening-scene frame from the emulator rehearsal capture
+  (`work/peppered/emuroot/shot-4.ppm`, 720x480). Replace it with a real on-device shot when
+  available and rebuild.
+- **PEPPERED** `port.json` has an empty `porter` list (`[]`); the catalog copies that verbatim, so
+  the card shows no byline.
+- **Socket** `port.json` has `arch: []` ("any"); the zip still ships aarch64 and x86_64 helpers.
+- Catalog `source` blocks contain `date_added`, `date_updated`, `md5`, `release_id` (`ports-latest`),
+  `size`, `url`. No download counts are invented.

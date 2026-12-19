@@ -1,0 +1,39 @@
+{
+  "version": 4,
+  "name": "socket.zip",
+  "items": [
+    "Socket.sh",
+    "socket"
+  ],
+  "attr": {
+    "title": "Socket",
+    "porter": [
+      "6is69"
+    ],
+    "desc": "A controller-first retro game launcher that shows your ROM library as 3D console cartridges, discs and cases. Bring your own legally owned Socket 0.11.1 APK (from the official Socket release or your own device): the port installs it on-device on first launch and never bundles or downloads game data. ROMs are dumps of your own cartridges.",
+    "desc_md": null,
+    "inst": "Get your own legally owned Socket 0.11.1 APK from the official Socket release (https://depmots.com/socket) or copy the app from your own device, then place socket_release_0.11.1.apk in the socket folder (/roms/ports/socket/, next to installer.pck) and launch. The first launch builds socket.pck on-device from your APK (about 10-30 seconds). ROMs are dumps of your own cartridges; no game data or ROMs are included in this port.",
+    "inst_md": "1. Own a legal copy of Socket 0.11.1 for Android from the official release (https://depmots.com/socket) or your own device.\n2. Copy `socket_release_0.11.1.apk` into the `socket` folder (`/roms/ports/socket/`, next to `installer.pck`).\n3. Launch Socket. The first start builds `socket.pck` on-device from your APK; later starts go straight to the game.\n4. Add your ROM folders in Socket's Settings. ROMs are dumps of your own cartridges.\n\nNo game data or ROMs are included in or downloaded by this port.",
+    "genres": [
+      "other"
+    ],
+    "image": null,
+    "rtr": true,
+    "exp": false,
+    "runtime": [
+      "godot_4.7.1.squashfs",
+      "weston_pkg_0.2.squashfs"
+    ],
+    "store": [
+      {
+        "name": "Socket",
+        "gameurl": "https://depmots.com/socket",
+        "developerurl": "https://www.patreon.com/cw/SocketLauncher"
+      }
+    ],
+    "availability": "full",
+    "reqs": [],
+    "arch": [],
+    "min_glibc": ""
+  }
+}

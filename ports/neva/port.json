@@ -1,0 +1,45 @@
+{
+  "version": 4,
+  "name": "neva.zip",
+  "items": [
+    "Neva.sh",
+    "neva"
+  ],
+  "items_opt": [],
+  "attr": {
+    "title": "Neva",
+    "porter": [
+      "HungerG"
+    ],
+    "desc": "A painterly action-adventure through a dying world, tuned for the TrimUI Brick's 4:3 display and 1 GB of RAM.",
+    "desc_md": null,
+    "inst": "Requires Neva v1.4.1 for macOS (Unity 2022.3.50f1). Extract Neva.app on a computer and put its Contents folder in ports/neva/gamedata. The two exact-version Unity 2022.3.50f1 donor APKs ship with this port under ports/neva/donor, so no donor action is needed. First launch converts the game and strictly validates Wwise 140/145 audio on the handheld; keep PlugIns/AkSoundEngine.bundle. See ports/neva/README.md.",
+    "inst_md": null,
+    "genres": [
+      "adventure",
+      "platformer"
+    ],
+    "image": null,
+    "rtr": false,
+    "exp": false,
+    "runtime": [],
+    "store": [
+      {
+        "name": "Steam",
+        "gameurl": "https://store.steampowered.com/app/2400660/Neva/",
+        "developerurl": "https://nomada.studio/"
+      },
+      {
+        "name": "GOG",
+        "gameurl": "https://www.gog.com/game/neva",
+        "developerurl": "https://nomada.studio/"
+      }
+    ],
+    "availability": "paid",
+    "reqs": [],
+    "arch": [
+      "aarch64"
+    ],
+    "min_glibc": ""
+  }
+}

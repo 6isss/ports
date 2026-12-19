@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6is69 Ports — PortMaster custom source</title>
+  <meta name="description" content="Personal PortMaster custom source: download ports for handhelds and install them with PortMaster autoinstall.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='6' width='48' height='52' rx='6' fill='%23ffb454'/%3E%3Crect x='16' y='16' width='32' height='22' rx='3' fill='%2323262e'/%3E%3Crect x='22' y='44' width='20' height='6' rx='3' fill='%2323262e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">PortMaster custom source</p>
+      <h1>6is69 Ports</h1>
+      <p class="tagline">
+        Personal handheld ports packaged for <strong>PortMaster</strong>. Grab a zip, drop it in
+        your CFW's autoinstall folder, or add this catalog to PortMaster as a custom source.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#catalog">Browse ports</a>
+        <a class="btn btn-ghost" href="#guide">How to install</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="placeholder-notice" class="notice" hidden>
+    <div class="wrap">
+      <strong>Local preview note:</strong> the catalog URLs still contain the placeholder GitHub owner
+      <code>YOUR_GITHUB_USER</code>. Run <code>python3 tools/build_catalog.py --owner &lt;you&gt;</code>
+      and push again before publishing.
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="guide" class="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title" class="section-title">How to install</h2>
+      <div class="guide-grid">
+        <article class="guide-card">
+          <h3><span class="step-badge">A</span> Install a port with PortMaster autoinstall</h3>
+          <ol class="steps">
+            <li>
+              <strong>Download the port zip</strong> from the catalog below
+              (for example <code>socket.zip</code>). Do not unzip it.
+            </li>
+            <li>
+              <strong>Copy the zip</strong> into the <code>autoinstall</code> folder of the PortMaster
+              installation on your SD card — the location depends on your CFW:
+              <ul class="cfw-list">
+                <li>
+                  <span class="cfw-name">muOS</span>
+                  <code>/mmc/MUOS/PortMaster/autoinstall/</code>
+                </li>
+                <li>
+                  <span class="cfw-name">AmberELEC / ROCKNIX / ArkOS</span>
+                  <code>/roms/ports/PortMaster/autoinstall/</code>
+                </li>
+                <li>
+                  <span class="cfw-name">Knulli</span>
+                  <code>/userdata/system/.local/share/PortMaster/autoinstall/</code>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Start PortMaster</strong> on the handheld. It finds the zip in
+              <code>autoinstall</code> and installs the port (the launcher lands in
+              <code>/roms/ports/</code>, the port folder is removed from <code>autoinstall</code>).
+            </li>
+            <li>
+              <strong>Check the port's notes.</strong> Ports that need your own game files (paid
+              games, APKs) say so in the card below — put those files where the notes say, then
+              launch the port from your Ports menu. Ports that list a runtime (such as Godot or
+              Weston) let PortMaster download that runtime once over Wi-Fi.
+            </li>
+          </ol>
+        </article>
+
+        <article class="guide-card">
+          <h3><span class="step-badge">B</span> Add this catalog as a PortMaster source</h3>
+          <ol class="steps">
+            <li>
+              <strong>Download the source file</strong>
+              <a href="010_6is69.source.json" download><code>010_6is69.source.json</code></a>.
+            </li>
+            <li>
+              <strong>Copy it into the <code>config</code> folder</strong> inside your PortMaster
+              installation, next to <code>020_portmaster.source.json</code>:
+              <ul class="cfw-list">
+                <li>
+                  <span class="cfw-name">muOS</span>
+                  <code>/mmc/MUOS/PortMaster/config/</code>
+                </li>
+                <li>
+                  <span class="cfw-name">AmberELEC / ROCKNIX / ArkOS</span>
+                  <code>/roms/ports/PortMaster/config/</code>
+                </li>
+                <li>
+                  <span class="cfw-name">Knulli</span>
+                  <code>/userdata/system/.local/share/PortMaster/config/</code>
+                </li>
+              </ul>
+              <span class="hint">Not sure where PortMaster lives? Look for the folder that already
+              contains <code>config/020_portmaster.source.json</code>.</span>
+            </li>
+            <li>
+              <strong>Restart PortMaster.</strong> On the next launch it fetches
+              <code>ports.json</code> from this repository's <code>ports-latest</code> release and
+              lists the <strong>6is69-Ports</strong> catalog alongside the official ports.
+            </li>
+          </ol>
+          <p class="hint">
+            The source file points at
+            <code id="source-url-text">https://github.com/YOUR_GITHUB_USER/ports/releases/download/ports-latest/ports.json</code>
+            (format: <code>"api": "PortMasterV3"</code>).
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-head">
+        <div>
+          <h2 id="catalog-title" class="section-title">Ports</h2>
+          <p id="port-count" class="muted">Loading catalog…</p>
+        </div>
+        <label class="search">
+          <span class="sr-only">Search ports</span>
+          <input id="search" type="search" placeholder="Search ports, genres, porters…" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+
+      <div id="catalog-status" class="status" role="status" aria-live="polite">Loading <code>ports.json</code>…</div>
+      <div id="ports-grid" class="grid"></div>
+
+      <noscript>
+        <p class="status">This catalog is rendered from <code>ports.json</code> with JavaScript.
+        Enable JavaScript, or browse the files directly: <a href="ports.json">ports.json</a>.</p>
+      </noscript>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>
+        <strong>6is69 Ports</strong> — personal, private work. All rights reserved; no license is granted.
+        Ports contain only launchers and tooling, never game data. Buy and dump your own games.
+      </p>
+      <p class="muted">
+        Catalog format: PortMaster V3 (<a href="ports.json">ports.json</a> ·
+        <a href="010_6is69.source.json">010_6is69.source.json</a>).
+        PortMaster is a separate project — please report port bugs here, not to the PortMaster team.
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

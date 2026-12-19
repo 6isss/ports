@@ -1,0 +1,19 @@
+{
+  "ports": {
+    "neva": {
+      "md5": "46d81e7fdb867caa47ac7b99724ff420",
+      "date_added": "2026-12-18",
+      "date_updated": "2026-12-18"
+    },
+    "peppered": {
+      "md5": "1eb39b73b2ed4eebc58a44aa50a1a861",
+      "date_added": "2026-12-12",
+      "date_updated": "2026-12-12"
+    },
+    "socket": {
+      "md5": "2644a7eca0d83eda6d971ce243164c0c",
+      "date_added": "2026-12-19",
+      "date_updated": "2026-12-19"
+    }
+  }
+}

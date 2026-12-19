@@ -1,0 +1,39 @@
+{
+    "version": 4,
+    "name": "peppered.zip",
+    "items": [
+        "PEPPERED.sh",
+        "peppered"
+    ],
+    "items_opt": [],
+    "attr": {
+        "title": "PEPPERED",
+        "porter": [],
+        "desc": "An existential precision platformer where Doomsday is just around the corner: one shot at every boss, failures that branch the story, and multiple endings in a hand-drawn pixel world.",
+        "desc_md": null,
+        "inst": "Requires the macOS build of PEPPERED (Unity 2021.2.20f1): the installed .app or the macOS installers (.pkg): put it in ports/peppered/gamedata. The first launch builds the game on the handheld (about an hour; Unity's Android player comes with the port, no Wi-Fi).",
+        "inst_md": null,
+        "genres": [
+            "platformer",
+            "action",
+            "adventure"
+        ],
+        "image": null,
+        "rtr": false,
+        "exp": false,
+        "runtime": [],
+        "store": [
+            {
+                "name": "Steam",
+                "gameurl": "https://store.steampowered.com/app/1883370/",
+                "developerurl": "https://store.steampowered.com/search/?developer=Mostly%20Games"
+            }
+        ],
+        "availability": "paid",
+        "reqs": [],
+        "arch": [
+            "aarch64"
+        ],
+        "min_glibc": ""
+    }
+}

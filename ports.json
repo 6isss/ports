@@ -22,7 +22,7 @@
           "platformer"
         ],
         "image": {
-          "screenshot": null,
+          "screenshot": "screenshot.png",
           "covers": [],
           "thumbnail": null,
           "video": null
@@ -169,8 +169,8 @@
   "utils": {
     "images.zip": {
       "name": "images.zip",
-      "md5": "10aadeaa9ee54f6352109421f958e8f1",
-      "size": 541306,
+      "md5": "0bf551f349a064ecf0699615f306e0ae",
+      "size": 1412467,
       "url": "https://github.com/6isss/ports/releases/download/ports-latest/images.zip"
     }
   }

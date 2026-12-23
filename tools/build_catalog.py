@@ -82,14 +82,34 @@ ATTR_ORDER = [
 # Everything else still comes from the zip; keep it short and explain why per
 # entry.
 ATTR_OVERRIDES = {
+    # No "Port by ..." byline on the card (empty porter list hides it).
+    "kingdomtwocrowns": {
+        "porter": [],
+    },
+    # No byline; the genre badge reads "frontend".
+    "neva": {
+        "porter": [],
+        "genres": ["frontend"],
+    },
+    # Socket's port.json declares availability "full" (rtr: true), but the port
+    # bundles no game data: the first launch builds socket.pck from your own
+    # Socket 0.11.1 APK. The catalog marks it "paid" ("Paid game · needs your
+    # files" on the site), clears rtr, and uses the "frontend" genre badge.
+    "socket": {
+        "availability": "paid",
+        "rtr": False,
+        "genres": ["frontend"],
+    },
     # The package README (installation step 4) states the port needs the Steam
     # build for Windows because it uses only spindle.pck from it; the zip's
     # port.json "inst" still says "copy your legally acquired spindle.pck".
     # port.json also has no availability field, but the port ships no game data
-    # (you supply spindle.pck), so the card carries the "paid" badge
-    # ("Paid game · needs your files" on the site).
+    # (you supply spindle.pck). Title drops the "(custom ARM64 build)" suffix
+    # and the card shows no byline.
     "spindle_portmaster": {
         "availability": "paid",
+        "title": "Spindle",
+        "porter": [],
         "inst": (
             "Extract this manual SD-card package at the card root. The port needs the Steam build "
             "for Windows: it uses only the spindle.pck file from that build; the Windows executable, "
@@ -100,13 +120,6 @@ ATTR_OVERRIDES = {
             "existing ROMS/Ports directory capitalization on case-sensitive cards. This is not an "
             "official PortMaster catalogue submission."
         ),
-    },
-    # Socket's port.json declares availability "full" (rtr: true), but the port
-    # bundles no game data: the first launch builds socket.pck from your own
-    # Socket 0.11.1 APK, so the catalog gives it the same "paid" badge as the
-    # other ports that need your own files.
-    "socket": {
-        "availability": "paid",
     },
 }
 
@@ -311,7 +324,7 @@ def build(owner: str, repo: str, tag: str) -> None:
         attr = normalize_attr(meta, image)
         attr.update(ATTR_OVERRIDES.get(port_id, {}))
         if not attr["porter"]:
-            warnings.append(f"{port_id}: porter list is empty in its port.json")
+            warnings.append(f"{port_id}: porter list is empty; the card shows no byline")
         declared_runtimes.update(attr["runtime"])
 
         date_added, date_updated = resolve_dates(port_id, md5, zip_path, state)
@@ -431,11 +444,16 @@ def check(owner: str, repo: str, tag: str) -> int:
             attr = port.get("attr", {})
             for key in ATTR_ORDER:
                 expect(key in attr, f"{name}: attr.{key} missing")
-            # metadata inside the zip matches the catalog
+            # metadata inside the zip (plus any ATTR_OVERRIDES) matches the catalog
             try:
                 meta = read_port_metadata(zpath, zpath.stem)
-                expect(attr.get("title") == (meta.get("attr") or {}).get("title"),
-                       f"{name}: attr.title differs from port.json inside the zip")
+                expected_attr = dict(meta.get("attr") or {})
+                overrides = ATTR_OVERRIDES.get(zpath.stem, {})
+                expected_attr.update(overrides)
+                expect(attr.get("title") == expected_attr.get("title"),
+                       f"{name}: attr.title differs from port.json inside the zip (or ATTR_OVERRIDES)")
+                for key, value in overrides.items():
+                    expect(attr.get(key) == value, f"{name}: attr.{key} differs from ATTR_OVERRIDES")
                 expect(port.get("items") == (meta.get("items") or []),
                        f"{name}: items differ from port.json inside the zip")
             except SystemExit as exc:

@@ -15,21 +15,23 @@ Personal PortMaster custom source and static catalog page for my own handheld po
 
 | Zip | Title | Porter | Availability | Arch | Runtime | Screenshot |
 | --- | --- | --- | --- | --- | --- | --- |
-| `kingdomtwocrowns.zip` | Kingdom Two Crowns | 6is69 | `paid` | `aarch64` | — | `kingdomtwocrowns.screenshot.png` |
-| `neva.zip` | Neva | HungerG | `paid` | `aarch64` | — | `neva.screenshot.png` |
+| `kingdomtwocrowns.zip` | Kingdom Two Crowns | — (override; zip says 6is69) | `paid` | `aarch64` | — | `kingdomtwocrowns.screenshot.png` |
+| `neva.zip` | Neva | — (override; zip says HungerG) | `paid` | `aarch64` | — | `neva.screenshot.png` |
 | `peppered.zip` | PEPPERED | — (see notes) | `paid` | `aarch64` | — | `peppered.screenshot.png` |
 | `socket.zip` | Socket | 6is69 | `paid` (override; zip says `full`) | any (`[]`) | `godot_4.7.1.squashfs`, `weston_pkg_0.2.squashfs` | `socket.screenshot.png`, `socket.cover.png` |
-| `spindle_portmaster.zip` | Spindle (custom ARM64 build) | Local build | `paid` (override; absent in port.json) | `aarch64` | — (bundled custom Godot 3.6.1/FRT engine) | `spindle_portmaster.screenshot.png` |
+| `spindle_portmaster.zip` | Spindle | — (override; zip says Local build) | `paid` (override; absent in port.json) | `aarch64` | — (bundled custom Godot 3.6.1/FRT engine) | `spindle_portmaster.screenshot.png` |
 
 `paid` ports do not include the game: each card's "Before you play" notes say which files you must
 supply yourself, and the site renders `availability: "paid"` as the "Paid game · needs your files"
 badge. Socket's zip `port.json` declares `full` (`rtr: true`) and Spindle's has no `availability`
 field, but neither ships game data (Socket builds its pack from your own APK; Spindle needs your
-`spindle.pck`), so the generator marks both `paid` via `ATTR_OVERRIDES` (see "Current gaps /
-notes"). Spindle is a manual SD-card package (not a PortMaster catalog install) and needs the
-**Steam build for Windows** of Spindle: the port uses only the `spindle.pck` file from that build,
-not the Windows executable, Steam DLLs or Steam client files. The card's "Before you play" text
-carries that note.
+`spindle.pck`), so the generator overrides them via `ATTR_OVERRIDES` (see "Current gaps / notes").
+The same table hides the "Port by ..." byline on Kingdom Two Crowns, Neva and Spindle (empty
+`porter`), drops Spindle's "(custom ARM64 build)" title suffix, gives Neva and Socket the
+`frontend` genre badge, and clears Socket's `rtr`. Spindle is a manual SD-card package (not a
+PortMaster catalog install) and needs the **Steam build for Windows** of Spindle: the port uses
+only the `spindle.pck` file from that build, not the Windows executable, Steam DLLs or Steam
+client files. The card's "Before you play" text carries that note.
 
 ## Folder layout
 
@@ -232,8 +234,12 @@ zip's MD5 changes. Delete a port's entry there if you want to reset its dates.
   frame). The port needs the Steam macOS build of the game (v2.5.3, Unity 6000.3.8f1) copied into
   `ports/kingdomtwocrowns/gamedata/KingdomTwoCrowns.app`; the first launch builds the game on the
   handheld (about an hour, ~8 GB free, no Wi-Fi).
-- **Neva** — `screenshots/neva.screenshot.png` is an on-device 1024x768 capture (sunlit forest scene);
-  the generator fills `attr.image.screenshot` from it.
+- **Neva** — `screenshots/neva.screenshot.png` is `Neva_00_Title.jpg` (2560x1440 title scene: the
+  red-cloaked girl under the glowing tree in a cave) converted to PNG. Its card shows no byline
+  (`ATTR_OVERRIDES["neva"]` empties `porter`; the zip `port.json` says HungerG) and its genre badge
+  reads `frontend` (override; the zip says adventure, platformer).
+- **Kingdom Two Crowns** — its card shows no byline (`ATTR_OVERRIDES["kingdomtwocrowns"]` empties
+  `porter`; the zip `port.json` says 6is69).
 - **PEPPERED** ships no screenshot in its port folder; `screenshots/peppered.screenshot.png` is the
   clean opening-scene frame from the emulator rehearsal capture
   (`work/peppered/emuroot/shot-4.ppm`, 720x480). Replace it with a real on-device shot when
@@ -241,18 +247,20 @@ zip's MD5 changes. Delete a port's entry there if you want to reset its dates.
 - **PEPPERED** `port.json` has an empty `porter` list (`[]`); the catalog copies that verbatim, so
   the card shows no byline.
 - **Socket** `port.json` has `arch: []` ("any"); the zip still ships aarch64 and x86_64 helpers.
-  Its `port.json` also declares `availability: "full"` with `rtr: true`, although the port bundles
-  no game data (first launch builds `socket.pck` from your own Socket 0.11.1 APK). The generator's
-  `ATTR_OVERRIDES["socket"]` sets `availability: "paid"` so the card shows "Paid game · needs your
-  files"; the declared `rtr: true` is left as-is (the site still shows its separate "Ready to run"
-  chip in the tags row).
+  Its `port.json` also declares `availability: "full"` with `rtr: true` and genre `other`, although
+  the port bundles no game data (first launch builds `socket.pck` from your own Socket 0.11.1 APK).
+  `ATTR_OVERRIDES["socket"]` sets `availability: "paid"` (card badge "Paid game · needs your
+  files"), `rtr: false` (no "Ready to run" chip) and `genres: ["frontend"]`. The byline stays
+  "Port by 6is69".
 - **Spindle** (`spindle_portmaster.zip`, port id `spindle_portmaster`) is a manual SD-card package
   for muOS on TrimUI Brick, not a PortMaster catalog install: its `port.json` is PortMaster V2
   metadata (`"version": 2`) stored at `ports/spindle/port.json` inside the zip, the generator reads
   it from there (both layouts are accepted), and the catalog entry is emitted as V3 (`version: 4`).
   It carries no `availability` or `store` in `port.json`: `ATTR_OVERRIDES["spindle_portmaster"]`
   sets `availability: "paid"` (card badge "Paid game · needs your files", because you supply
-  `spindle.pck`) and `store` stays empty (no store link). **It needs the Steam build for Windows**
+  `spindle.pck`) and `store` stays empty (no store link), shortens `title` to "Spindle" (zip says
+  "Spindle (custom ARM64 build)") and empties `porter` (no byline; zip says "Local build").
+  **It needs the Steam build for Windows**
   of Spindle: the port uses only the `spindle.pck` file from that build (the Windows executable,
   Steam DLLs and Steam client files are not used); copy `spindle.pck` (any case variant, exactly
   one pack) into `ports/spindle/gamedata/`. The zip's `port.json` `inst` text predates that

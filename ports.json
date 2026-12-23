@@ -10,9 +10,7 @@
       "items_opt": null,
       "attr": {
         "title": "Kingdom Two Crowns",
-        "porter": [
-          "6is69"
-        ],
+        "porter": [],
         "desc": "A side-scrolling strategy game: build your kingdom, recruit subjects, ride out on horseback and defend the land from the Greed. You need your own macOS copy of Kingdom Two Crowns.",
         "desc_md": null,
         "inst": "Requires your own copy of Kingdom Two Crowns for macOS (the Steam version, v2.5.3, Unity 6000.3.8f1): copy KingdomTwoCrowns.app into ports/kingdomtwocrowns/gamedata/ and launch the port once to build the game on the handheld (about 8 GB free; no Wi-Fi needed).",
@@ -62,16 +60,13 @@
       "items_opt": null,
       "attr": {
         "title": "Neva",
-        "porter": [
-          "HungerG"
-        ],
+        "porter": [],
         "desc": "A painterly action-adventure through a dying world, tuned for the TrimUI Brick's 4:3 display and 1 GB of RAM.",
         "desc_md": null,
         "inst": "Requires Neva v1.4.1 for macOS (Unity 2022.3.50f1). Extract Neva.app on a computer and put its Contents folder in ports/neva/gamedata. The two exact-version Unity 2022.3.50f1 donor APKs ship with this port under ports/neva/donor, so no donor action is needed. First launch converts the game and strictly validates Wwise 140/145 audio on the handheld; keep PlugIns/AkSoundEngine.bundle. See ports/neva/README.md.",
         "inst_md": null,
         "genres": [
-          "adventure",
-          "platformer"
+          "frontend"
         ],
         "image": {
           "screenshot": "screenshot.png",
@@ -180,7 +175,7 @@
         "inst": "Get your own legally owned Socket 0.11.1 APK from the official Socket release (https://depmots.com/socket) or copy the app from your own device, then place socket_release_0.11.1.apk in the socket folder (/roms/ports/socket/, next to installer.pck) and launch. The first launch builds socket.pck on-device from your APK (about 10-30 seconds). ROMs are dumps of your own cartridges; no game data or ROMs are included in this port.",
         "inst_md": "1. Own a legal copy of Socket 0.11.1 for Android from the official release (https://depmots.com/socket) or your own device.\n2. Copy `socket_release_0.11.1.apk` into the `socket` folder (`/roms/ports/socket/`, next to `installer.pck`).\n3. Launch Socket. The first start builds `socket.pck` on-device from your APK; later starts go straight to the game.\n4. Add your ROM folders in Socket's Settings. ROMs are dumps of your own cartridges.\n\nNo game data or ROMs are included in or downloaded by this port.",
         "genres": [
-          "other"
+          "frontend"
         ],
         "image": {
           "screenshot": "screenshot.png",
@@ -190,7 +185,7 @@
           "thumbnail": null,
           "video": null
         },
-        "rtr": true,
+        "rtr": false,
         "exp": false,
         "runtime": [
           "godot_4.7.1.squashfs",
@@ -226,10 +221,8 @@
       ],
       "items_opt": null,
       "attr": {
-        "title": "Spindle (custom ARM64 build)",
-        "porter": [
-          "Local build"
-        ],
+        "title": "Spindle",
+        "porter": [],
         "desc": "Experimental local port of Wobble Ghost's Spindle for muOS on TrimUI Brick. Uses a bundled custom Godot 3.6.1/FRT engine with native D-pad controls and a stable-30 FPS configuration (30 FPS cap, trimmed renderer settings, and a scene warm-up autoload). Opening gameplay, steady 30 FPS, saves and menu navigation are verified on hardware; later-game stability is still being confirmed.",
         "desc_md": null,
         "inst": "Extract this manual SD-card package at the card root. The port needs the Steam build for Windows: it uses only the spindle.pck file from that build; the Windows executable, Steam DLLs and Steam client files are not used. Copy spindle.pck (Spindle.pck or other case variants work; there must be exactly one pack) into ports/spindle/gamedata, then launch Spindle from Ports and let the first-launch artwork preparation finish. The original game pack and saves are preserved; later launches skip conversion. Match the existing ROMS/Ports directory capitalization on case-sensitive cards. This is not an official PortMaster catalogue submission.",
@@ -268,8 +261,8 @@
   "utils": {
     "images.zip": {
       "name": "images.zip",
-      "md5": "5bad1b61a6e64a1a9672ad24ebe4cd50",
-      "size": 2479471,
+      "md5": "36d3575817f3f2a660a9dfc92a39d6c8",
+      "size": 5629638,
       "url": "https://github.com/6isss/ports/releases/download/ports-latest/images.zip"
     }
   }

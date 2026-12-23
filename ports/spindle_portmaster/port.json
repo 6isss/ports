@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "name": "spindle_portmaster.zip",
+  "items": [
+    "ROMS/Ports/Spindle.sh",
+    "ports/spindle/"
+  ],
+  "items_opt": null,
+  "attr": {
+    "title": "Spindle (custom ARM64 build)",
+    "desc": "Experimental local port of Wobble Ghost's Spindle for muOS on TrimUI Brick. Uses a bundled custom Godot 3.6.1/FRT engine with native D-pad controls and a stable-30 FPS configuration (30 FPS cap, trimmed renderer settings, and a scene warm-up autoload). Opening gameplay, steady 30 FPS, saves and menu navigation are verified on hardware; later-game stability is still being confirmed.",
+    "inst": "Extract this manual SD-card package at the card root. Copy your legally acquired spindle.pck into ports/spindle/gamedata, then launch Spindle from Ports and let the first-launch artwork preparation finish. The original game pack and saves are preserved; later launches skip conversion. Match the existing ROMS/Ports directory capitalization on case-sensitive cards. This is not an official PortMaster catalogue submission.",
+    "genres": [
+      "action",
+      "adventure"
+    ],
+    "porter": [
+      "Local build"
+    ],
+    "image": {},
+    "rtr": false,
+    "runtime": null,
+    "reqs": [],
+    "arch": [
+      "aarch64"
+    ]
+  }
+}

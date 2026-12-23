@@ -141,11 +141,17 @@ def find_images(port_id: str) -> tuple[dict, list[tuple[str, Path]]]:
 
 
 def read_port_metadata(zip_path: Path, port_id: str) -> dict:
-    """Read <portid>/port.json from inside the release zip (source of truth)."""
+    """Read the port's port.json from inside the release zip (source of truth).
+
+    Standard PortMaster zips carry it at <portid>/port.json. Manual SD-card
+    packages (ROMS/ + ports/<name>/ trees) keep it at ports/<name>/port.json,
+    so those two layouts are accepted as fallbacks.
+    """
     with zipfile.ZipFile(zip_path) as zf:
         names = zf.namelist()
         preferred = f"{port_id}/port.json"
         candidates = [preferred] if preferred in names else []
+        candidates += [n for n in names if re.fullmatch(r"ports/[^/]+/port\.json", n)]
         candidates += [n for n in names if re.fullmatch(r"[^/]+/port\.json", n) and n != preferred]
         if not candidates:
             sys.exit(f"ERROR: {zip_path.name} does not contain {port_id}/port.json")
@@ -259,7 +265,10 @@ def build(owner: str, repo: str, tag: str) -> None:
 
         items = list(meta.get("items") or [])
         top = zip_top_level(zip_path)
-        if items and set(items) != top:
+        # items may list individual files (ROMS/Ports/Game.sh) or directories
+        # (ports/game/); compare their top-level folders with the zip's.
+        item_top = {i.split("/", 1)[0] for i in items if i.split("/", 1)[0]}
+        if items and item_top != top:
             warnings.append(f"{zip_path.name}: port.json items {items} != zip top-level {sorted(top)}")
 
         image, entries = find_images(port_id)

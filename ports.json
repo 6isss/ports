@@ -216,13 +216,60 @@
         "size": 1009022,
         "url": "https://github.com/6isss/ports/releases/download/ports-latest/socket.zip"
       }
+    },
+    "spindle_portmaster.zip": {
+      "version": 4,
+      "name": "spindle_portmaster.zip",
+      "items": [
+        "ROMS/Ports/Spindle.sh",
+        "ports/spindle/"
+      ],
+      "items_opt": null,
+      "attr": {
+        "title": "Spindle (custom ARM64 build)",
+        "porter": [
+          "Local build"
+        ],
+        "desc": "Experimental local port of Wobble Ghost's Spindle for muOS on TrimUI Brick. Uses a bundled custom Godot 3.6.1/FRT engine with native D-pad controls and a stable-30 FPS configuration (30 FPS cap, trimmed renderer settings, and a scene warm-up autoload). Opening gameplay, steady 30 FPS, saves and menu navigation are verified on hardware; later-game stability is still being confirmed.",
+        "desc_md": null,
+        "inst": "Extract this manual SD-card package at the card root. Copy your legally acquired spindle.pck into ports/spindle/gamedata, then launch Spindle from Ports and let the first-launch artwork preparation finish. The original game pack and saves are preserved; later launches skip conversion. Match the existing ROMS/Ports directory capitalization on case-sensitive cards. This is not an official PortMaster catalogue submission.",
+        "inst_md": null,
+        "genres": [
+          "action",
+          "adventure"
+        ],
+        "image": {
+          "screenshot": "screenshot.png",
+          "covers": [],
+          "thumbnail": null,
+          "video": null
+        },
+        "rtr": false,
+        "exp": false,
+        "runtime": [],
+        "store": [],
+        "availability": "",
+        "reqs": [],
+        "arch": [
+          "aarch64"
+        ],
+        "min_glibc": ""
+      },
+      "source": {
+        "date_added": "2026-12-23",
+        "date_updated": "2026-12-23",
+        "md5": "888c24bc70a42ac0ebaac406d16c302c",
+        "release_id": "ports-latest",
+        "size": 13305447,
+        "url": "https://github.com/6isss/ports/releases/download/ports-latest/spindle_portmaster.zip"
+      }
     }
   },
   "utils": {
     "images.zip": {
       "name": "images.zip",
-      "md5": "03741946de0b036584866be41ab5d8b5",
-      "size": 1593382,
+      "md5": "c6de728bd5f902a735f5acfba7b0dc97",
+      "size": 2361499,
       "url": "https://github.com/6isss/ports/releases/download/ports-latest/images.zip"
     }
   }

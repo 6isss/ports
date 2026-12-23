@@ -232,7 +232,7 @@
         ],
         "desc": "Experimental local port of Wobble Ghost's Spindle for muOS on TrimUI Brick. Uses a bundled custom Godot 3.6.1/FRT engine with native D-pad controls and a stable-30 FPS configuration (30 FPS cap, trimmed renderer settings, and a scene warm-up autoload). Opening gameplay, steady 30 FPS, saves and menu navigation are verified on hardware; later-game stability is still being confirmed.",
         "desc_md": null,
-        "inst": "Extract this manual SD-card package at the card root. Copy your legally acquired spindle.pck into ports/spindle/gamedata, then launch Spindle from Ports and let the first-launch artwork preparation finish. The original game pack and saves are preserved; later launches skip conversion. Match the existing ROMS/Ports directory capitalization on case-sensitive cards. This is not an official PortMaster catalogue submission.",
+        "inst": "Extract this manual SD-card package at the card root. The port needs the Steam build for Windows: it uses only the spindle.pck file from that build; the Windows executable, Steam DLLs and Steam client files are not used. Copy spindle.pck (Spindle.pck or other case variants work; there must be exactly one pack) into ports/spindle/gamedata, then launch Spindle from Ports and let the first-launch artwork preparation finish. The original game pack and saves are preserved; later launches skip conversion. Match the existing ROMS/Ports directory capitalization on case-sensitive cards. This is not an official PortMaster catalogue submission.",
         "inst_md": null,
         "genres": [
           "action",
@@ -258,9 +258,9 @@
       "source": {
         "date_added": "2026-12-23",
         "date_updated": "2026-12-23",
-        "md5": "888c24bc70a42ac0ebaac406d16c302c",
+        "md5": "6243cb7195f57007604895482ee29082",
         "release_id": "ports-latest",
-        "size": 13305447,
+        "size": 13305485,
         "url": "https://github.com/6isss/ports/releases/download/ports-latest/spindle_portmaster.zip"
       }
     }
@@ -268,8 +268,8 @@
   "utils": {
     "images.zip": {
       "name": "images.zip",
-      "md5": "c6de728bd5f902a735f5acfba7b0dc97",
-      "size": 2361499,
+      "md5": "5bad1b61a6e64a1a9672ad24ebe4cd50",
+      "size": 2479471,
       "url": "https://github.com/6isss/ports/releases/download/ports-latest/images.zip"
     }
   }

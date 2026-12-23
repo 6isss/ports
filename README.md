@@ -1,7 +1,7 @@
 # 6is69 Ports
 
 Personal PortMaster custom source and static catalog page for my own handheld ports
-(Socket, Neva, PEPPERED, Kingdom Two Crowns).
+(Socket, Neva, PEPPERED, Kingdom Two Crowns, Spindle).
 
 - **Live site:** <https://6isss.github.io/ports/> — repo: <https://github.com/6isss/ports>
 - **Private work, all rights reserved.** There is deliberately **no open-source license** in this
@@ -19,9 +19,13 @@ Personal PortMaster custom source and static catalog page for my own handheld po
 | `neva.zip` | Neva | HungerG | `paid` | `aarch64` | — | `neva.screenshot.png` |
 | `peppered.zip` | PEPPERED | — (see notes) | `paid` | `aarch64` | — | `peppered.screenshot.png` |
 | `socket.zip` | Socket | 6is69 | `full` | any (`[]`) | `godot_4.7.1.squashfs`, `weston_pkg_0.2.squashfs` | `socket.screenshot.png`, `socket.cover.png` |
+| `spindle_portmaster.zip` | Spindle (custom ARM64 build) | Local build | — (not in port.json) | `aarch64` | — (bundled custom Godot 3.6.1/FRT engine) | `spindle_portmaster.screenshot.png` |
 
 `paid` ports do not include the game: each card's "Before you play" notes say which files you must
-supply yourself. `full` ports are ready to run.
+supply yourself. `full` ports are ready to run. Spindle is a manual SD-card package (not a
+PortMaster catalog install) and needs the **Steam build for Windows** of Spindle: the port uses only
+the `spindle.pck` file from that build, not the Windows executable, Steam DLLs or Steam client files.
+The card's "Before you play" text carries that note (see "Current gaps / notes").
 
 ## Folder layout
 
@@ -35,7 +39,7 @@ supply yourself. `full` ports are ready to run.
 ├── 010_6is69.source.json       generated custom-source file for PortMaster/config/
 ├── images.zip                  generated: <portid>.<type>.<ext> (screenshot / cover)
 ├── screenshots/                source images, named <portid>.screenshot.png|jpg, <portid>.cover.png
-├── zips/                       release zips, unchanged names: socket.zip, neva.zip, peppered.zip, kingdomtwocrowns.zip
+├── zips/                       release zips, unchanged names: socket.zip, neva.zip, peppered.zip, kingdomtwocrowns.zip, spindle_portmaster.zip
 ├── ports/<portid>/port.json    read-only copy of each zip's metadata (reference only)
 ├── tools/
 │   ├── build_catalog.py        generator + verifier (stdlib only)
@@ -45,8 +49,9 @@ supply yourself. `full` ports are ready to run.
 ```
 
 The files in `screenshots/` (`kingdomtwocrowns.screenshot.png`, `neva.screenshot.png`,
-`peppered.screenshot.png`, `socket.screenshot.png` and `socket.cover.png`) are also what the web
-page displays; `images.zip` packs the same files for PortMaster.
+`peppered.screenshot.png`, `socket.screenshot.png`, `socket.cover.png` and
+`spindle_portmaster.screenshot.png`) are also what the web page displays; `images.zip` packs the same
+files for PortMaster.
 
 ## Regenerating the catalog
 
@@ -87,7 +92,7 @@ python3 -m http.server 8000
 ## Deploy (one-time, already done)
 
 Steps 1–6 below were executed for `6isss/ports` (Pages from `main` / root, Release `ports-latest`
-with the seven assets). Kept as a reference for recreating the setup from scratch.
+with the eight assets). Kept as a reference for recreating the setup from scratch.
 
 1. **Create a public GitHub repository named `ports`** (empty, no template, no license file).
 
@@ -109,7 +114,7 @@ with the seven assets). Kept as a reference for recreating the setup from scratc
    git push -u origin main
    ```
 
-   `zips/` is tracked so the repo stays self-contained (~142 MB). If you prefer a lean repo, add
+   `zips/` is tracked so the repo stays self-contained (~148 MB). If you prefer a lean repo, add
    `zips/` to `.gitignore` — the generator still needs the zips locally, and the Release hosts them.
 
 4. **Enable GitHub Pages:** repository **Settings → Pages → Build and deployment**:
@@ -120,17 +125,17 @@ with the seven assets). Kept as a reference for recreating the setup from scratc
 
 5. **Create the Release tagged `ports-latest`** and upload the assets printed by the generator:
    `ports.json`, `010_6is69.source.json`, `images.zip`, `socket.zip`, `neva.zip`, `peppered.zip`,
-   `kingdomtwocrowns.zip`.
+   `kingdomtwocrowns.zip`, `spindle_portmaster.zip`.
 
    Web UI: **Releases → Draft a new release → Choose a tag → create `ports-latest` → Publish release**,
-   then attach the seven files to the release.
+   then attach the eight files to the release.
 
    Or with the GitHub CLI:
 
    ```sh
    gh release create ports-latest \
      ports.json 010_6is69.source.json images.zip \
-     zips/socket.zip zips/neva.zip zips/peppered.zip zips/kingdomtwocrowns.zip \
+     zips/socket.zip zips/neva.zip zips/peppered.zip zips/kingdomtwocrowns.zip zips/spindle_portmaster.zip \
      --repo 6isss/ports \
      --title "6is69 Ports catalog" \
      --notes "PortMaster V3 catalog, custom source file, images and port zips."
@@ -138,7 +143,7 @@ with the seven assets). Kept as a reference for recreating the setup from scratc
    # later updates (same URLs, new content):
    gh release upload ports-latest --clobber \
      ports.json 010_6is69.source.json images.zip \
-     zips/socket.zip zips/neva.zip zips/peppered.zip zips/kingdomtwocrowns.zip \
+     zips/socket.zip zips/neva.zip zips/peppered.zip zips/kingdomtwocrowns.zip zips/spindle_portmaster.zip \
      --repo 6isss/ports
    ```
 
@@ -198,7 +203,9 @@ Socket declares `godot_4.7.1.squashfs` and `weston_pkg_0.2.squashfs`. Both are *
 runtimes**, so this repo does not host or list them in `utils`; PortMaster downloads them from its
 own catalog into `PortMaster/libs` (first launch may need Wi-Fi). Neva, PEPPERED and Kingdom Two
 Crowns use their own setup tooling (`runtime: []`); Kingdom Two Crowns ships its own Unity Android
-player (`ua_host`, mono-arm64 route) and needs a 64-bit (`aarch64`) handheld.
+player (`ua_host`, mono-arm64 route) and needs a 64-bit (`aarch64`) handheld. Spindle also declares
+`runtime: []`: it is a manual SD-card package (copy `ROMS/Ports/Spindle.sh` + `ports/spindle/` to the
+card root) that bundles its own custom Godot 3.6.1/FRT ARM64 engine (`ports/spindle/bin/spindle.aarch64`).
 
 ## Adding or updating a port
 
@@ -230,5 +237,18 @@ zip's MD5 changes. Delete a port's entry there if you want to reset its dates.
 - **PEPPERED** `port.json` has an empty `porter` list (`[]`); the catalog copies that verbatim, so
   the card shows no byline.
 - **Socket** `port.json` has `arch: []` ("any"); the zip still ships aarch64 and x86_64 helpers.
+- **Spindle** (`spindle_portmaster.zip`, port id `spindle_portmaster`) is a manual SD-card package
+  for muOS on TrimUI Brick, not a PortMaster catalog install: its `port.json` is PortMaster V2
+  metadata (`"version": 2`) stored at `ports/spindle/port.json` inside the zip, the generator reads
+  it from there (both layouts are accepted), and the catalog entry is emitted as V3 (`version: 4`).
+  It carries no `availability` or `store` in `port.json`, so the card shows no availability badge
+  and no store link. **It needs the Steam build for Windows** of Spindle: the port uses only the
+  `spindle.pck` file from that build (the Windows executable, Steam DLLs and Steam client files are
+  not used); copy `spindle.pck` (any case variant, exactly one pack) into
+  `ports/spindle/gamedata/`. The zip's `port.json` `inst` text predates that wording, so the
+  generator applies the `inst` copy from `ATTR_COPY_OVERRIDES["spindle_portmaster"]` in
+  `tools/build_catalog.py` (matching installation step 4 of the zip's `ports/spindle/README.txt`);
+  all other card fields still come from the zip. The screenshot is `screenshots/scbwf9.jpg`
+  (1920x1080 rainy-night farm scene) converted to PNG.
 - Catalog `source` blocks contain `date_added`, `date_updated`, `md5`, `release_id` (`ports-latest`),
   `size`, `url`. No download counts are invented.

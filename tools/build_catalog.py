@@ -78,6 +78,27 @@ ATTR_ORDER = [
     "min_glibc",
 ]
 
+# Site-side copy overrides, applied to attr after the zip's port.json is read.
+# Everything else still comes from the zip; this only supplies wording the
+# packaged port.json predates. Keep it short and explain why per entry.
+ATTR_COPY_OVERRIDES = {
+    # The package README (installation step 4) states the port needs the Steam
+    # build for Windows because it uses only spindle.pck from it; the zip's
+    # port.json "inst" still says "copy your legally acquired spindle.pck".
+    "spindle_portmaster": {
+        "inst": (
+            "Extract this manual SD-card package at the card root. The port needs the Steam build "
+            "for Windows: it uses only the spindle.pck file from that build; the Windows executable, "
+            "Steam DLLs and Steam client files are not used. Copy spindle.pck (Spindle.pck or other "
+            "case variants work; there must be exactly one pack) into ports/spindle/gamedata, then "
+            "launch Spindle from Ports and let the first-launch artwork preparation finish. The "
+            "original game pack and saves are preserved; later launches skip conversion. Match the "
+            "existing ROMS/Ports directory capitalization on case-sensitive cards. This is not an "
+            "official PortMaster catalogue submission."
+        ),
+    },
+}
+
 
 def md5_bytes(data: bytes) -> str:
     return hashlib.md5(data).hexdigest()
@@ -277,6 +298,7 @@ def build(owner: str, repo: str, tag: str) -> None:
         image_entries.extend(entries)
 
         attr = normalize_attr(meta, image)
+        attr.update(ATTR_COPY_OVERRIDES.get(port_id, {}))
         if not attr["porter"]:
             warnings.append(f"{port_id}: porter list is empty in its port.json")
         declared_runtimes.update(attr["runtime"])

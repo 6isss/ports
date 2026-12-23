@@ -1,5 +1,57 @@
 {
   "ports": {
+    "kingdomtwocrowns.zip": {
+      "version": 4,
+      "name": "kingdomtwocrowns.zip",
+      "items": [
+        "Kingdom Two Crowns.sh",
+        "kingdomtwocrowns"
+      ],
+      "items_opt": null,
+      "attr": {
+        "title": "Kingdom Two Crowns",
+        "porter": [
+          "6is69"
+        ],
+        "desc": "A side-scrolling strategy game: build your kingdom, recruit subjects, ride out on horseback and defend the land from the Greed. You need your own macOS copy of Kingdom Two Crowns.",
+        "desc_md": null,
+        "inst": "Requires your own copy of Kingdom Two Crowns for macOS (the Steam version, v2.5.3, Unity 6000.3.8f1): copy KingdomTwoCrowns.app into ports/kingdomtwocrowns/gamedata/ and launch the port once to build the game on the handheld (about 8 GB free; no Wi-Fi needed).",
+        "inst_md": null,
+        "genres": [
+          "strategy"
+        ],
+        "image": {
+          "screenshot": "screenshot.png",
+          "covers": [],
+          "thumbnail": null,
+          "video": null
+        },
+        "rtr": false,
+        "exp": false,
+        "runtime": [],
+        "store": [
+          {
+            "name": "Steam",
+            "gameurl": "https://store.steampowered.com/app/701160/Kingdom_Two_Crowns/",
+            "developerurl": "https://noio.nl/"
+          }
+        ],
+        "availability": "paid",
+        "reqs": [],
+        "arch": [
+          "aarch64"
+        ],
+        "min_glibc": ""
+      },
+      "source": {
+        "date_added": "2026-12-23",
+        "date_updated": "2026-12-23",
+        "md5": "0a56395d6bc10caa7424b09015678019",
+        "release_id": "ports-latest",
+        "size": 50607669,
+        "url": "https://github.com/6isss/ports/releases/download/ports-latest/kingdomtwocrowns.zip"
+      }
+    },
     "neva.zip": {
       "version": 4,
       "name": "neva.zip",
@@ -169,8 +221,8 @@
   "utils": {
     "images.zip": {
       "name": "images.zip",
-      "md5": "0bf551f349a064ecf0699615f306e0ae",
-      "size": 1412467,
+      "md5": "03741946de0b036584866be41ab5d8b5",
+      "size": 1593382,
       "url": "https://github.com/6isss/ports/releases/download/ports-latest/images.zip"
     }
   }

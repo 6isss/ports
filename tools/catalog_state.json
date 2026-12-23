@@ -1,5 +1,10 @@
 {
   "ports": {
+    "kingdomtwocrowns": {
+      "md5": "0a56395d6bc10caa7424b09015678019",
+      "date_added": "2026-12-23",
+      "date_updated": "2026-12-23"
+    },
     "neva": {
       "md5": "46d81e7fdb867caa47ac7b99724ff420",
       "date_added": "2026-12-18",

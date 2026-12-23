@@ -203,7 +203,7 @@
             "developerurl": "https://www.patreon.com/cw/SocketLauncher"
           }
         ],
-        "availability": "full",
+        "availability": "paid",
         "reqs": [],
         "arch": [],
         "min_glibc": ""
@@ -248,7 +248,7 @@
         "exp": false,
         "runtime": [],
         "store": [],
-        "availability": "",
+        "availability": "paid",
         "reqs": [],
         "arch": [
           "aarch64"

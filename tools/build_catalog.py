@@ -78,14 +78,18 @@ ATTR_ORDER = [
     "min_glibc",
 ]
 
-# Site-side copy overrides, applied to attr after the zip's port.json is read.
-# Everything else still comes from the zip; this only supplies wording the
-# packaged port.json predates. Keep it short and explain why per entry.
-ATTR_COPY_OVERRIDES = {
+# Site-side attr overrides, applied after the zip's port.json is read.
+# Everything else still comes from the zip; keep it short and explain why per
+# entry.
+ATTR_OVERRIDES = {
     # The package README (installation step 4) states the port needs the Steam
     # build for Windows because it uses only spindle.pck from it; the zip's
     # port.json "inst" still says "copy your legally acquired spindle.pck".
+    # port.json also has no availability field, but the port ships no game data
+    # (you supply spindle.pck), so the card carries the "paid" badge
+    # ("Paid game · needs your files" on the site).
     "spindle_portmaster": {
+        "availability": "paid",
         "inst": (
             "Extract this manual SD-card package at the card root. The port needs the Steam build "
             "for Windows: it uses only the spindle.pck file from that build; the Windows executable, "
@@ -96,6 +100,13 @@ ATTR_COPY_OVERRIDES = {
             "existing ROMS/Ports directory capitalization on case-sensitive cards. This is not an "
             "official PortMaster catalogue submission."
         ),
+    },
+    # Socket's port.json declares availability "full" (rtr: true), but the port
+    # bundles no game data: the first launch builds socket.pck from your own
+    # Socket 0.11.1 APK, so the catalog gives it the same "paid" badge as the
+    # other ports that need your own files.
+    "socket": {
+        "availability": "paid",
     },
 }
 
@@ -298,7 +309,7 @@ def build(owner: str, repo: str, tag: str) -> None:
         image_entries.extend(entries)
 
         attr = normalize_attr(meta, image)
-        attr.update(ATTR_COPY_OVERRIDES.get(port_id, {}))
+        attr.update(ATTR_OVERRIDES.get(port_id, {}))
         if not attr["porter"]:
             warnings.append(f"{port_id}: porter list is empty in its port.json")
         declared_runtimes.update(attr["runtime"])

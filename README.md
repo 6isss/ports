@@ -18,14 +18,18 @@ Personal PortMaster custom source and static catalog page for my own handheld po
 | `kingdomtwocrowns.zip` | Kingdom Two Crowns | 6is69 | `paid` | `aarch64` | — | `kingdomtwocrowns.screenshot.png` |
 | `neva.zip` | Neva | HungerG | `paid` | `aarch64` | — | `neva.screenshot.png` |
 | `peppered.zip` | PEPPERED | — (see notes) | `paid` | `aarch64` | — | `peppered.screenshot.png` |
-| `socket.zip` | Socket | 6is69 | `full` | any (`[]`) | `godot_4.7.1.squashfs`, `weston_pkg_0.2.squashfs` | `socket.screenshot.png`, `socket.cover.png` |
-| `spindle_portmaster.zip` | Spindle (custom ARM64 build) | Local build | — (not in port.json) | `aarch64` | — (bundled custom Godot 3.6.1/FRT engine) | `spindle_portmaster.screenshot.png` |
+| `socket.zip` | Socket | 6is69 | `paid` (override; zip says `full`) | any (`[]`) | `godot_4.7.1.squashfs`, `weston_pkg_0.2.squashfs` | `socket.screenshot.png`, `socket.cover.png` |
+| `spindle_portmaster.zip` | Spindle (custom ARM64 build) | Local build | `paid` (override; absent in port.json) | `aarch64` | — (bundled custom Godot 3.6.1/FRT engine) | `spindle_portmaster.screenshot.png` |
 
 `paid` ports do not include the game: each card's "Before you play" notes say which files you must
-supply yourself. `full` ports are ready to run. Spindle is a manual SD-card package (not a
-PortMaster catalog install) and needs the **Steam build for Windows** of Spindle: the port uses only
-the `spindle.pck` file from that build, not the Windows executable, Steam DLLs or Steam client files.
-The card's "Before you play" text carries that note (see "Current gaps / notes").
+supply yourself, and the site renders `availability: "paid"` as the "Paid game · needs your files"
+badge. Socket's zip `port.json` declares `full` (`rtr: true`) and Spindle's has no `availability`
+field, but neither ships game data (Socket builds its pack from your own APK; Spindle needs your
+`spindle.pck`), so the generator marks both `paid` via `ATTR_OVERRIDES` (see "Current gaps /
+notes"). Spindle is a manual SD-card package (not a PortMaster catalog install) and needs the
+**Steam build for Windows** of Spindle: the port uses only the `spindle.pck` file from that build,
+not the Windows executable, Steam DLLs or Steam client files. The card's "Before you play" text
+carries that note.
 
 ## Folder layout
 
@@ -237,18 +241,23 @@ zip's MD5 changes. Delete a port's entry there if you want to reset its dates.
 - **PEPPERED** `port.json` has an empty `porter` list (`[]`); the catalog copies that verbatim, so
   the card shows no byline.
 - **Socket** `port.json` has `arch: []` ("any"); the zip still ships aarch64 and x86_64 helpers.
+  Its `port.json` also declares `availability: "full"` with `rtr: true`, although the port bundles
+  no game data (first launch builds `socket.pck` from your own Socket 0.11.1 APK). The generator's
+  `ATTR_OVERRIDES["socket"]` sets `availability: "paid"` so the card shows "Paid game · needs your
+  files"; the declared `rtr: true` is left as-is (the site still shows its separate "Ready to run"
+  chip in the tags row).
 - **Spindle** (`spindle_portmaster.zip`, port id `spindle_portmaster`) is a manual SD-card package
   for muOS on TrimUI Brick, not a PortMaster catalog install: its `port.json` is PortMaster V2
   metadata (`"version": 2`) stored at `ports/spindle/port.json` inside the zip, the generator reads
   it from there (both layouts are accepted), and the catalog entry is emitted as V3 (`version: 4`).
-  It carries no `availability` or `store` in `port.json`, so the card shows no availability badge
-  and no store link. **It needs the Steam build for Windows** of Spindle: the port uses only the
-  `spindle.pck` file from that build (the Windows executable, Steam DLLs and Steam client files are
-  not used); copy `spindle.pck` (any case variant, exactly one pack) into
-  `ports/spindle/gamedata/`. The zip's `port.json` `inst` text predates that wording, so the
-  generator applies the `inst` copy from `ATTR_COPY_OVERRIDES["spindle_portmaster"]` in
-  `tools/build_catalog.py` (matching installation step 4 of the zip's `ports/spindle/README.txt`);
-  all other card fields still come from the zip. The screenshot is `screenshots/scbwf9.jpg`
-  (1920x1080 rainy-night farm scene) converted to PNG.
+  It carries no `availability` or `store` in `port.json`: `ATTR_OVERRIDES["spindle_portmaster"]`
+  sets `availability: "paid"` (card badge "Paid game · needs your files", because you supply
+  `spindle.pck`) and `store` stays empty (no store link). **It needs the Steam build for Windows**
+  of Spindle: the port uses only the `spindle.pck` file from that build (the Windows executable,
+  Steam DLLs and Steam client files are not used); copy `spindle.pck` (any case variant, exactly
+  one pack) into `ports/spindle/gamedata/`. The zip's `port.json` `inst` text predates that
+  wording, so the same `ATTR_OVERRIDES` table supplies the `inst` copy (matching installation step 4
+  of the zip's `ports/spindle/README.txt`); all other card fields still come from the zip. The
+  screenshot is `screenshots/scbwf9.jpg` (1920x1080 rainy-night farm scene) converted to PNG.
 - Catalog `source` blocks contain `date_added`, `date_updated`, `md5`, `release_id` (`ports-latest`),
   `size`, `url`. No download counts are invented.

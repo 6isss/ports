@@ -1,7 +1,7 @@
 # 6is69 Ports
 
 Personal PortMaster custom source and static catalog page for my own handheld ports
-(Socket, Neva, PEPPERED).
+(Socket, Neva, PEPPERED, Kingdom Two Crowns).
 
 - **Live site:** <https://6isss.github.io/ports/> — repo: <https://github.com/6isss/ports>
 - **Private work, all rights reserved.** There is deliberately **no open-source license** in this
@@ -10,6 +10,18 @@ Personal PortMaster custom source and static catalog page for my own handheld po
 - The site is a plain static page (`index.html` + `assets/style.css` + `assets/app.js`) that fetches
   `ports.json` and renders one card per port. The PortMaster app consumes the same `ports.json`
   through `010_6is69.source.json` (PortMaster V3 format).
+
+## Ports
+
+| Zip | Title | Porter | Availability | Arch | Runtime | Screenshot |
+| --- | --- | --- | --- | --- | --- | --- |
+| `kingdomtwocrowns.zip` | Kingdom Two Crowns | 6is69 | `paid` | `aarch64` | — | `kingdomtwocrowns.screenshot.png` |
+| `neva.zip` | Neva | HungerG | `paid` | `aarch64` | — | `neva.screenshot.png` |
+| `peppered.zip` | PEPPERED | — (see notes) | `paid` | `aarch64` | — | `peppered.screenshot.png` |
+| `socket.zip` | Socket | 6is69 | `full` | any (`[]`) | `godot_4.7.1.squashfs`, `weston_pkg_0.2.squashfs` | `socket.screenshot.png`, `socket.cover.png` |
+
+`paid` ports do not include the game: each card's "Before you play" notes say which files you must
+supply yourself. `full` ports are ready to run.
 
 ## Folder layout
 
@@ -23,7 +35,7 @@ Personal PortMaster custom source and static catalog page for my own handheld po
 ├── 010_6is69.source.json       generated custom-source file for PortMaster/config/
 ├── images.zip                  generated: <portid>.<type>.<ext> (screenshot / cover)
 ├── screenshots/                source images, named <portid>.screenshot.png|jpg, <portid>.cover.png
-├── zips/                       release zips, unchanged names: socket.zip, neva.zip, peppered.zip
+├── zips/                       release zips, unchanged names: socket.zip, neva.zip, peppered.zip, kingdomtwocrowns.zip
 ├── ports/<portid>/port.json    read-only copy of each zip's metadata (reference only)
 ├── tools/
 │   ├── build_catalog.py        generator + verifier (stdlib only)
@@ -32,9 +44,9 @@ Personal PortMaster custom source and static catalog page for my own handheld po
 └── README.md
 ```
 
-`screenshots/socket.screenshot.png`, `screenshots/socket.cover.png` and
-`screenshots/peppered.screenshot.png` are also what the web page displays; `images.zip` packs the
-same files for PortMaster.
+The files in `screenshots/` (`kingdomtwocrowns.screenshot.png`, `neva.screenshot.png`,
+`peppered.screenshot.png`, `socket.screenshot.png` and `socket.cover.png`) are also what the web
+page displays; `images.zip` packs the same files for PortMaster.
 
 ## Regenerating the catalog
 
@@ -75,7 +87,7 @@ python3 -m http.server 8000
 ## Deploy (one-time, already done)
 
 Steps 1–6 below were executed for `6isss/ports` (Pages from `main` / root, Release `ports-latest`
-with the six assets). Kept as a reference for recreating the setup from scratch.
+with the seven assets). Kept as a reference for recreating the setup from scratch.
 
 1. **Create a public GitHub repository named `ports`** (empty, no template, no license file).
 
@@ -97,7 +109,7 @@ with the six assets). Kept as a reference for recreating the setup from scratch.
    git push -u origin main
    ```
 
-   `zips/` is tracked so the repo stays self-contained (~92 MB). If you prefer a lean repo, add
+   `zips/` is tracked so the repo stays self-contained (~142 MB). If you prefer a lean repo, add
    `zips/` to `.gitignore` — the generator still needs the zips locally, and the Release hosts them.
 
 4. **Enable GitHub Pages:** repository **Settings → Pages → Build and deployment**:
@@ -107,17 +119,18 @@ with the six assets). Kept as a reference for recreating the setup from scratch.
    The site appears at `https://6isss.github.io/ports/`.
 
 5. **Create the Release tagged `ports-latest`** and upload the assets printed by the generator:
-   `ports.json`, `010_6is69.source.json`, `images.zip`, `socket.zip`, `neva.zip`, `peppered.zip`.
+   `ports.json`, `010_6is69.source.json`, `images.zip`, `socket.zip`, `neva.zip`, `peppered.zip`,
+   `kingdomtwocrowns.zip`.
 
    Web UI: **Releases → Draft a new release → Choose a tag → create `ports-latest` → Publish release**,
-   then attach the six files to the release.
+   then attach the seven files to the release.
 
    Or with the GitHub CLI:
 
    ```sh
    gh release create ports-latest \
      ports.json 010_6is69.source.json images.zip \
-     zips/socket.zip zips/neva.zip zips/peppered.zip \
+     zips/socket.zip zips/neva.zip zips/peppered.zip zips/kingdomtwocrowns.zip \
      --repo 6isss/ports \
      --title "6is69 Ports catalog" \
      --notes "PortMaster V3 catalog, custom source file, images and port zips."
@@ -125,12 +138,12 @@ with the six assets). Kept as a reference for recreating the setup from scratch.
    # later updates (same URLs, new content):
    gh release upload ports-latest --clobber \
      ports.json 010_6is69.source.json images.zip \
-     zips/socket.zip zips/neva.zip zips/peppered.zip \
+     zips/socket.zip zips/neva.zip zips/peppered.zip zips/kingdomtwocrowns.zip \
      --repo 6isss/ports
    ```
 
 6. **Check:** open `https://6isss.github.io/ports/` (cards, images, download buttons point at
-   `.../releases/download/ports-latest/<zip>`) and confirm the six asset URLs resolve.
+   `.../releases/download/ports-latest/<zip>`) and confirm the seven asset URLs resolve.
 
 When you change anything under the repo root (`index.html`, `assets/`, `screenshots/`, generated
 files), commit and push to `main`; Pages redeploys automatically.
@@ -173,7 +186,7 @@ files), commit and push to `main`; Pages redeploys automatically.
     "api": "PortMasterV3",
     "name": "6is69-Ports",
     "url": "https://github.com/6isss/ports/releases/download/ports-latest/ports.json",
-    "last_checked": "2026-12-19",
+    "last_checked": "2026-12-23",
     "version": 1,
     "data": {}
 }
@@ -183,8 +196,9 @@ files), commit and push to `main`; Pages redeploys automatically.
 
 Socket declares `godot_4.7.1.squashfs` and `weston_pkg_0.2.squashfs`. Both are **official PortMaster
 runtimes**, so this repo does not host or list them in `utils`; PortMaster downloads them from its
-own catalog into `PortMaster/libs` (first launch may need Wi-Fi). Neva and PEPPERED use their own
-setup tooling (`runtime: []`).
+own catalog into `PortMaster/libs` (first launch may need Wi-Fi). Neva, PEPPERED and Kingdom Two
+Crowns use their own setup tooling (`runtime: []`); Kingdom Two Crowns ships its own Unity Android
+player (`ua_host`, mono-arm64 route) and needs a 64-bit (`aarch64`) handheld.
 
 ## Adding or updating a port
 
@@ -201,8 +215,14 @@ zip's MD5 changes. Delete a port's entry there if you want to reset its dates.
 
 ## Current gaps / notes
 
-- **Neva** has no screenshot — `attr.image.screenshot` is `null`, nothing for Neva is in
-  `images.zip`, and the card shows a placeholder.
+- **Kingdom Two Crowns** — `screenshots/kingdomtwocrowns.screenshot.png` is the `shot-6.png` capture
+  from the on-device run7 set (1024x768: the title scene with the "KINGDOM Two Crowns" logo and the
+  monarch on horseback reflected in the water; `shot-7.png` in the same set is the first gameplay
+  frame). The port needs the Steam macOS build of the game (v2.5.3, Unity 6000.3.8f1) copied into
+  `ports/kingdomtwocrowns/gamedata/KingdomTwoCrowns.app`; the first launch builds the game on the
+  handheld (about an hour, ~8 GB free, no Wi-Fi).
+- **Neva** — `screenshots/neva.screenshot.png` is an on-device 1024x768 capture (sunlit forest scene);
+  the generator fills `attr.image.screenshot` from it.
 - **PEPPERED** ships no screenshot in its port folder; `screenshots/peppered.screenshot.png` is the
   clean opening-scene frame from the emulator rehearsal capture
   (`work/peppered/emuroot/shot-4.ppm`, 720x480). Replace it with a real on-device shot when

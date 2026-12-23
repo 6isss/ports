@@ -86,19 +86,20 @@ ATTR_OVERRIDES = {
     "kingdomtwocrowns": {
         "porter": [],
     },
-    # No byline; the genre badge reads "frontend".
+    # No byline on the card; the genre badges (adventure, platformer) come from the zip.
     "neva": {
         "porter": [],
-        "genres": ["frontend"],
     },
     # Socket's port.json declares availability "full" (rtr: true), but the port
     # bundles no game data: the first launch builds socket.pck from your own
     # Socket 0.11.1 APK. The catalog marks it "paid" ("Paid game · needs your
-    # files" on the site), clears rtr, and uses the "frontend" genre badge.
+    # files" on the site), clears rtr, uses the "frontend" genre badge, and
+    # hides the byline.
     "socket": {
         "availability": "paid",
         "rtr": False,
         "genres": ["frontend"],
+        "porter": [],
     },
     # The package README (installation step 4) states the port needs the Steam
     # build for Windows because it uses only spindle.pck from it; the zip's

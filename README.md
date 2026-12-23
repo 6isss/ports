@@ -18,7 +18,7 @@ Personal PortMaster custom source and static catalog page for my own handheld po
 | `kingdomtwocrowns.zip` | Kingdom Two Crowns | — (override; zip says 6is69) | `paid` | `aarch64` | — | `kingdomtwocrowns.screenshot.png` |
 | `neva.zip` | Neva | — (override; zip says HungerG) | `paid` | `aarch64` | — | `neva.screenshot.png` |
 | `peppered.zip` | PEPPERED | — (see notes) | `paid` | `aarch64` | — | `peppered.screenshot.png` |
-| `socket.zip` | Socket | 6is69 | `paid` (override; zip says `full`) | any (`[]`) | `godot_4.7.1.squashfs`, `weston_pkg_0.2.squashfs` | `socket.screenshot.png`, `socket.cover.png` |
+| `socket.zip` | Socket | — (override; zip says 6is69) | `paid` (override; zip says `full`) | any (`[]`) | `godot_4.7.1.squashfs`, `weston_pkg_0.2.squashfs` | `socket.screenshot.png`, `socket.cover.png` |
 | `spindle_portmaster.zip` | Spindle | — (override; zip says Local build) | `paid` (override; absent in port.json) | `aarch64` | — (bundled custom Godot 3.6.1/FRT engine) | `spindle_portmaster.screenshot.png` |
 
 `paid` ports do not include the game: each card's "Before you play" notes say which files you must
@@ -26,8 +26,8 @@ supply yourself, and the site renders `availability: "paid"` as the "Paid game �
 badge. Socket's zip `port.json` declares `full` (`rtr: true`) and Spindle's has no `availability`
 field, but neither ships game data (Socket builds its pack from your own APK; Spindle needs your
 `spindle.pck`), so the generator overrides them via `ATTR_OVERRIDES` (see "Current gaps / notes").
-The same table hides the "Port by ..." byline on Kingdom Two Crowns, Neva and Spindle (empty
-`porter`), drops Spindle's "(custom ARM64 build)" title suffix, gives Neva and Socket the
+The same table hides the "Port by ..." byline on Kingdom Two Crowns, Neva, Socket and Spindle
+(empty `porter`), drops Spindle's "(custom ARM64 build)" title suffix, gives Socket the
 `frontend` genre badge, and clears Socket's `rtr`. Spindle is a manual SD-card package (not a
 PortMaster catalog install) and needs the **Steam build for Windows** of Spindle: the port uses
 only the `spindle.pck` file from that build, not the Windows executable, Steam DLLs or Steam
@@ -236,8 +236,8 @@ zip's MD5 changes. Delete a port's entry there if you want to reset its dates.
   handheld (about an hour, ~8 GB free, no Wi-Fi).
 - **Neva** — `screenshots/neva.screenshot.png` is `Neva_00_Title.jpg` (2560x1440 title scene: the
   red-cloaked girl under the glowing tree in a cave) converted to PNG. Its card shows no byline
-  (`ATTR_OVERRIDES["neva"]` empties `porter`; the zip `port.json` says HungerG) and its genre badge
-  reads `frontend` (override; the zip says adventure, platformer).
+  (`ATTR_OVERRIDES["neva"]` empties `porter`; the zip `port.json` says HungerG); its genre badges
+  come from the zip (`adventure`, `platformer`).
 - **Kingdom Two Crowns** — its card shows no byline (`ATTR_OVERRIDES["kingdomtwocrowns"]` empties
   `porter`; the zip `port.json` says 6is69).
 - **PEPPERED** ships no screenshot in its port folder; `screenshots/peppered.screenshot.png` is the
@@ -250,8 +250,8 @@ zip's MD5 changes. Delete a port's entry there if you want to reset its dates.
   Its `port.json` also declares `availability: "full"` with `rtr: true` and genre `other`, although
   the port bundles no game data (first launch builds `socket.pck` from your own Socket 0.11.1 APK).
   `ATTR_OVERRIDES["socket"]` sets `availability: "paid"` (card badge "Paid game · needs your
-  files"), `rtr: false` (no "Ready to run" chip) and `genres: ["frontend"]`. The byline stays
-  "Port by 6is69".
+  files"), `rtr: false` (no "Ready to run" chip), `genres: ["frontend"]` and `porter: []` (no
+  byline).
 - **Spindle** (`spindle_portmaster.zip`, port id `spindle_portmaster`) is a manual SD-card package
   for muOS on TrimUI Brick, not a PortMaster catalog install: its `port.json` is PortMaster V2
   metadata (`"version": 2`) stored at `ports/spindle/port.json` inside the zip, the generator reads
